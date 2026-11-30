@@ -1,0 +1,43 @@
+{% extends "events/base.html" %}
+{% block title %}Upcoming Workshops{% endblock %}
+{% block content %}
+  <h1>Departmental Workshops & Colloquia</h1>
+  <p style="margin-bottom:16px;">Browse scheduled sessions below.</p>
+
+  {% for w in page_obj %}
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <h2><a href="{% url 'workshop_detail' w.pk %}">{{ w.title }}</a></h2>
+        {% if w.is_upcoming %}
+          <span class="badge-upcoming">Upcoming</span>
+        {% else %}
+          <span class="badge-past">Completed</span>
+        {% endif %}
+      </div>
+      <p><strong>Speaker:</strong> {{ w.speaker_name }} | <strong>Date:</strong> {{ w.session_date }} | <strong>Duration:</strong> {{ w.duration_hours }} hrs</p>
+      <p><strong>Venue:</strong> {{ w.venue }} | <strong>Seats:</strong> {{ w.seat_limit }}</p>
+      <p style="margin-top:8px;">{{ w.description|truncatewords:25 }}</p>
+    </div>
+  {% empty %}
+    <div class="card"><p>No workshops found yet.</p></div>
+  {% endfor %}
+
+  {% if page_obj.paginator.num_pages > 1 %}
+    <div class="pagination">
+      {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+      {% endif %}
+      {% for num in page_obj.paginator.page_range %}
+        {% if page_obj.number == num %}
+          <span class="current">{{ num }}</span>
+        {% else %}
+          <a href="?page={{ num }}">{{ num }}</a>
+        {% endif %}
+      {% endfor %}
+      {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">Next</a>
+      {% endif %}
+      <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+    </div>
+  {% endif %}
+{% endblock %}

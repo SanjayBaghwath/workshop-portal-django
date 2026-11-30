@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Campus Workshop Portal{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <nav>
+    <div><a href="{% url 'workshop_list' %}" style="border:none;font-weight:700;font-size:1.1rem;">CS Workshop Portal</a></div>
+    <div class="nav-links">
+      <a href="{% url 'workshop_list' %}">Workshops</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'workshop_create' %}">+ Propose Workshop</a>
+        <a href="{% url 'profile' %}">
+          {% if user.profile.avatar %}
+            <img src="{{ user.profile.avatar.url }}" alt="Avatar" class="avatar">
+          {% endif %}
+          {{ user.username }}
+        </a>
+        <form method="post" action="{% url 'logout' %}" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit">Logout</button>
+        </form>
+      {% else %}
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'signup' %}">Sign Up</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <div class="container">
+    {% for message in messages %}
+      <div class="msg">{{ message }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

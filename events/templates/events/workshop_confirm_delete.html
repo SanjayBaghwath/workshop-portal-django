@@ -1,0 +1,12 @@
+{% extends "events/base.html" %}
+{% block content %}
+  <div class="card">
+    <h1>Delete "{{ workshop.title }}"?</h1>
+    <p>This action cannot be undone.</p>
+    <form method="post" style="margin-top:12px;">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">Confirm Delete</button>
+      <a href="{% url 'workshop_detail' workshop.pk %}" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+{% endblock %}

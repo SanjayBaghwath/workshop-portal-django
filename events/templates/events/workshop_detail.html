@@ -1,0 +1,18 @@
+{% extends "events/base.html" %}
+{% block content %}
+  <div class="card">
+    <h1>{{ workshop.title }}</h1>
+    <p><strong>Speaker:</strong> {{ workshop.speaker_name }} ({{ workshop.speaker_email }})</p>
+    <p><strong>Date:</strong> {{ workshop.session_date }} ({{ workshop.duration_hours }} hrs)</p>
+    <p><strong>Venue:</strong> {{ workshop.venue }}</p>
+    <p><strong>Seat Limit:</strong> {{ workshop.seat_limit }}</p>
+    <p style="margin-top:12px;">{{ workshop.description }}</p>
+    <div style="margin-top:16px;display:flex;gap:10px;">
+      {% if user.is_authenticated %}
+        <a class="btn" href="{% url 'workshop_update' workshop.pk %}">Edit</a>
+        <a class="btn btn-danger" href="{% url 'workshop_delete' workshop.pk %}">Delete</a>
+      {% endif %}
+      <a class="btn btn-secondary" href="{% url 'workshop_list' %}">Back</a>
+    </div>
+  </div>
+{% endblock %}
